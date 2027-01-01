@@ -1,12 +1,12 @@
 # Syed Ubada — Cloudflare Pages portfolio
 
-A single static bookmark page for all 20 sites that Syed Ubada (`Ub-Codes-1cr`) hosts on Cloudflare Pages.
+A single static bookmark page for all 19 sites that Syed Ubada (`Ub-Codes-1cr`) hosts on Cloudflare Pages.
 
 - One file: `index.html` (no build step, no backend, no dependencies).
 - Search box and category chips filter the list in the browser.
 - Each card opens the live `*.pages.dev` site and has a "Copy link" button.
 
-## Sites listed (20)
+## Sites listed (19)
 
 | Project | URL |
 |---|---|
@@ -24,7 +24,6 @@ A single static bookmark page for all 20 sites that Syed Ubada (`Ub-Codes-1cr`) 
 | SQUAREFEETZ | https://sqftz.pages.dev |
 | sweety | https://sweety-49x.pages.dev |
 | Tyler-Tower | https://tyler-5e5.pages.dev |
-| UB-CLUB | https://ubclub.pages.dev |
 | ub-solutions | https://ubsol.pages.dev |
 | ubtabs | https://ubtabs.pages.dev/newtab.html |
 | UB-WorkSpace | https://ubwork.pages.dev |
