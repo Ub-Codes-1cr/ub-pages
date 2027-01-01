@@ -50,7 +50,10 @@ h2{font-size:24px;margin:0;letter-spacing:-.2px}
 .chip:hover{color:var(--text)}
 .chip.on{background:var(--orange);border-color:var(--orange);color:#1a1207;font-weight:600}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.card{position:relative;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;transition:transform .15s ease,border-color .15s ease,background .15s ease}
+.card{position:relative;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;transition:transform .15s ease,border-color .15s ease,background .15s ease;overflow:hidden}
+.shot{margin:-18px -18px 14px;aspect-ratio:16/10;background:#0a0d12;border-bottom:1px solid var(--line);overflow:hidden}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .3s ease}
+.card:hover .shot img{transform:scale(1.03)}
 .card:hover{transform:translateY(-2px);border-color:rgba(243,128,32,.6);background:var(--panel-2)}
 .card .row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
 .icon{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,#f38020,#faae40);color:#1a1207;font-weight:800;font-size:15px;flex:none}
@@ -134,7 +137,7 @@ footer a{color:var(--orange-2)}
       <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
         <div class="card">
           <div class="row"><div class="icon">CF</div><h3>Hosted on Cloudflare Pages</h3></div>
-          <p>Each project in this list is deployed with Cloudflare Pages Direct Upload. Every link opens the live <code>*.pages.dev</code> site.</p>
+          <p>Each project in this list is deployed with Cloudflare Pages Direct Upload. Every link opens the live <code>*.pages.dev</code> site. Each preview image is a real screenshot of the live page.</p>
         </div>
         <div class="card">
           <div class="row"><div class="icon">GH</div><h3>Source on GitHub</h3></div>
@@ -187,6 +190,7 @@ function card(s, i) {
   const host = s.url.replace(/^https?:\/\//, '');
   const initials = s.name.replace(/[^a-z0-9]/gi, '').slice(0, 2).toUpperCase();
   return `<article class="card">
+    <a class="shot" href="${s.url}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="previews/${s.name}.jpg" alt="Preview of ${s.name}" loading="lazy" width="640" height="400"></a>
     <div class="row"><div class="icon">${initials}</div><div><h3>${s.name}</h3><span class="host">${host}</span></div></div>
     <p>${s.desc}</p>
     <div class="tags">${s.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
